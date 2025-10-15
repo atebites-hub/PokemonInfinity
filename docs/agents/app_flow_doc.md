@@ -22,9 +22,13 @@ Battle scene with menu (Fight/Bag/Pokémon/Run). Resolve turns; apply effects/st
 
 Auto-save on milestones; local snapshot on exit; on launch, load last good save. Service worker precaches shell and critical assets; offline mode serves from cache with placeholder fallbacks.
 
+Sprite & Tileset generation: On first launch (or when an asset is missing), the client reads `sprites.csv` and `tileset.csv` prompts and uses the `web-stable-diffusion` client runtime (if available) to generate sprite and tileset images. Generated images and provenance metadata are written to IndexedDB and served from the Service Worker for subsequent runs.
+
 ## Exploring State
 
 Upon starting, the player enters the exploring state. The service worker renders the map tiles for the player's current location from IndexedDB and positions the player's sprite on the canvas viewport according to their stored position. The user presses "up" on their controller or taps the "up" HTML button. The service worker receives the corresponding action, checks the map data from Holochain's DHT to confirm that the tile north of the player is walkable (e.g., grass or path) and not obstructed by a wall. If walkable, it shifts the player's sprite up one tile on the canvas and updates their position in memory. The service worker then generates a random number to decide if a wild Pokémon encounter occurs. If the number meets the encounter threshold, the service worker updates the game state in memory to "battle," selects a wild Pokémon from Holochain's game data on the DHT, and prepares the battle screen.
+
+Tilesets vs Object Tiles: The client distinguishes between background map tiles and object tiles (e.g., buildings, walls). Object tiles include collision metadata (impassable footprint) stored in the tile manifest; the Service Worker or Worker enforces collision checks before moving the player. Tileset and object tile images are populated from IndexedDB; when missing they are generated from `tileset.csv` via the `web-stable-diffusion` pipeline and cached for offline play.
 
 ## Battle State
 

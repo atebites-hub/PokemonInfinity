@@ -2,7 +2,7 @@
 
 ## Project Scope Definition
 
-These rules define the limitations and scope for AI agents (e.g., Cursor, Claude, Cline, Kilo) working on [Project Name]. All work must align with the [Number] core documentation files in `/docs/agents/` that serve as the single source of truth for project requirements, architecture, and implementation guidelines. Agents from any tool must reference these rules as the project's global context boundary.
+These rules define the limitations and scope for AI agents (e.g., Cursor, Claude, Cline, Kilo) working on PokemonInfinity. All work must align with the [Number] core documentation files in `/docs/agents/` that serve as the single source of truth for project requirements, architecture, and implementation guidelines. Agents from any tool must reference these rules as the project's global context boundary.
 
 ### Core Reference Documents
 
@@ -19,22 +19,22 @@ The following [Number] documents in `/docs/agents/` define your context boundary
 9. **[Documentation Guidelines.md](mdc:docs/agents/Documentation Guidelines.md)** - Defines doc formats, policies, and maintenance.
 
 ## Memory System
+This is a mandatory worklow executed when trigger conditions are met as follows:
+   - Planning
+   - Codebase or Web Search
+   - Task Start
+   - User Response
+   - Todo List Completion
+Every task an agent performs must be created and maintained as a `memory` within the `Memory System`. Every task must be a sprint task from `docs/agents/Implementation Plan.md`. See `docs/memory_template.md` for the template to fill when creating a new `memory`. See `Memory System Bindings` for tool bindings to conduct the workflow.
 
-This project uses a memory-aware architecture to coordinate agents and persist task context. Each task lives as a single memory item that is updated over time.
-See `## Memory System Bindings` for `Memory System` tool bindings to conduct the `Memory System` workflow.
-Reference template for new tasks in memories: `docs/memory_template.md`.
 Workflow:
-1. Memory context retreival: Run a broad → scoped `codebase_search` to locate relevant modules/patterns within the codebase.
-2. Memory triggers:
-   - Task start: recall memories; run semantic search with `codebase_search` to locate modules/patterns.
-   - On error: search the failing module/pattern; store a new Lesson if the root cause or fix is novel within the task's memory.
-   - On decision: store a Decision with the final choice and rationale within the task memory.
-   - On completion: mark Status=completed in the task's memory; summarize Lessons; reconcile with todo's.
-- Find the related tasks in memory. If they exist then open them and resume using their current contents.
-- else if they don't exist, identify the corresponding task from `/docs/agents/implementation_plan.md`, then create a new task memory using `memory_template.md` as the structure.
-- else if the task is not present in the Implementation Plan, consult the user for task scope and create a new special task memory using `memory_template.md` and proceed.
-3. Planning & analysis: Update the task memory with Background & Motivation, Key Challenges & Analysis, and Feedback & Assistance within the task memory; promote durable insights into Learnings section within memories when appropriate.
-
+1. Retreive the task `memory` or create a new one if no relevant memory exists. 
+2. Depending on the trigger condition, update the task `memory` with the relevant information.
+   - Planning: Update Task, Context, Rules, and Evaluation sections with information from the conversation.
+   - Codebase or Web Search: Update Analysis, Feedback, and Lessons sections with information from the search results.
+   - Task Start: If on main branch, create a new branch, update the task `memory` state to `in_progress` and set the branch and head to the new branch and commit hash.
+   - User Response: Update the following sections within the `memory` with relevant information from the chat: Analysis, Feedback, and Lessons
+   - Todo List Completion: Update the task `memory` state to `completed` and set the pull request to the pull request url.
 
 ## Development Workflow Requirements
 

@@ -1,3 +1,16 @@
+node_modules/
+.env
+dist/
+.cache/
+coverage/
+npm-debug.log
+yarn-debug.log
+*.local
+/.vscode/
+/.idea/
+source/client/node_modules/
+**/DS_Store
+
 # Node modules
 node_modules/
 
@@ -35,7 +48,6 @@ coverage/
 .DS_Store
 .AppleDouble
 .LSOverride
-
 # Mac thumbnail cache files
 ._*
 
@@ -68,3 +80,6 @@ temp/
 
 cert.pem
 key.pem
+
+.cursor/debug.log
+.cursor/ndjson-ingest.json

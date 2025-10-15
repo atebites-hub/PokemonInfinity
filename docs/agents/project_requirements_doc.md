@@ -155,7 +155,7 @@ Error paths & assumptions
 ## Tech Stack & APIs
 | Area | Technology | Purpose | Notes |
 |---|---|---|---|
-| Frontend | HTML5 Canvas, JS (ES modules) | Rendering & UI | Mobile-first, PWA
+| Frontend | Phaser 3, HTML5 Canvas, JS (ES modules) | Rendering & UI | Mobile-first, PWA; Phaser 3 preferred for game scenes, tilemaps, and asset management
 | Worker | Web Workers | Game logic, deterministic update loop | Serializes scene for renderer
 | Persistence | IndexedDB, Service Worker | Asset + save caching | Use IndexedDB for large assets
 | LLM | WebLLM (MLC Qwen) + OpenRouter fallback | AI narration and dialogue | WebGPU optional; fallback to OpenRouter
@@ -281,7 +281,7 @@ Known Issues: Volatile liquidity can cause price spikes; mitigate with min/max b
 
 10) Generative Minting (Late-Game Creator Tools)
 - Unlock & intent: Minting unlocks after a late-game milestone (e.g., Elite Four). Player specifies prompt and metadata; generator enforces style/size constraints for visual coherence.
-- Asset pipeline: Generate client-side (prototype) or via trusted service; store media off-chain (content-addressed) and write immutable provenance (prompt, seed, creator, timestamp).
+- Asset pipeline: Generate client-side (prototype) using `web-stable-diffusion` (preferred) or via a trusted service; on-first-load the client will generate sprites/tiles from CSV-driven prompts when a cached image is not available. Generated media is stored in IndexedDB (service worker-assisted) and provenance metadata (prompt, model_version, seed, timestamp, creator_pubkey) is saved alongside the asset. Optionally pin assets to IPFS for redundancy.
 - On-chain record: Create asset/NFT on supported chain with metadata URI referencing off-chain media and provenance; link to player profile and game-internal ID for lookups.
 - Economics & limits: Base fee (e.g., 0.1) with escalation over time or as supply increases; rate-limits and cooldowns reduce spam; optional review/flagging for policy compliance.
 - Spawn placement: Creator selects spawn location(s) within allowed bounds; modifiers are capped to avoid exploitative farming; governance may revoke or throttle abusive placements.

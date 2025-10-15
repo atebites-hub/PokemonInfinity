@@ -27,9 +27,9 @@ This document provides design and coding standards for the client of Ultimate Po
 ---
 
 ## Preferred UI Library or Framework
-- Choice: Vanilla HTML/CSS/JavaScript with native APIs (Canvas, Service Worker, Gamepad).  
-- Rationale: Minimal overhead and maximum control for a mobile-first, canvas-driven UI.  
-- Usage: Canvas for rendering; HTML/CSS for layout and controls.
+- Choice: **Phaser 3** for game engine (preferred) and Vanilla HTML/CSS for landing/controls.  
+- Rationale: Phaser provides built-in tilemap, sprite, scene, input, and asset management tailored for 2D games; it reduces boilerplate and accelerates development for sprite/tile-based RPGs while integrating with the Canvas renderer.  
+- Usage: Use Phaser for game scenes, tilemaps, sprite animation, and input. Continue to use native HTML/CSS for the landing page, controls, and non-game UI. Service Worker + IndexedDB remain the standard for offline asset caching.
 
 ---
 

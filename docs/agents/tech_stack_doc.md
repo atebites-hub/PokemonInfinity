@@ -8,6 +8,7 @@ This document lists the technologies, packages, dependencies, APIs, and tools fo
 |---|---|---|---|
 | HTML5 Canvas | 2D rendering viewport | MDN Canvas API | Native API |
 | JavaScript (ES Modules) | Game logic, worker loop, inputs | MDN JS | Browser ES6+ |
+| Phaser 3 | 2D game engine (tilemaps, scenes, input, animation) | https://phaser.io/ | npm i phaser |
 | CSS | Layout and controls | MDN CSS | Flex layout, responsive |
 | Service Worker | PWA caching/offline | MDN SW | HTTPS required |
 | Gamepad API | Controller input | MDN Gamepad | Desktop only |
@@ -38,11 +39,15 @@ Manages version control for the project's source code. It tracks changes to Java
 Tool: git (installed via system package manager)
 Docs: https://git-scm.com/doc
 
-### npm
-Installs and manages JavaScript dependencies like @holo-host/hclient and @solana/web3.js. It's used via command line to set up the front-end project.
+### npm (Plain npm scripts)
+Installs and manages JavaScript dependencies and runs build/dev scripts using plain npm scripts (recommended for VS Code integration). Use `npm run dev` / `npm run build` / `npm run start` patterns; avoid heavier bundler CLIs unless necessary.
 
 Tool: npm (installed with Node.js)
 Docs: https://docs.npmjs.com/
+
+### web-stable-diffusion (mlc-ai)
+Client-side Stable Diffusion runtime enabling in-browser sprite/tileset generation via WebGPU/WASM. Use as an opt-in asset generator (detect WebGPU availability and fall back to server/preset assets).
+Repo: https://github.com/mlc-ai/web-stable-diffusion
 
 ### ESLint
 Enforces code quality; include security plugin.

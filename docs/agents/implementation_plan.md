@@ -5,7 +5,7 @@ This document is the canonical, sprint-based Implementation Plan for the project
 ## Guidelines
 - Replace placeholders where required when creating sprint-level tasks.
 - Use the TCREI pattern for tasks that need extra context (Task, Context, Rules, Examples, Iteration).
-- Denote task ownership as `human task` or `AI task` inline.
+- Denote task ownership as `AI task` or `AI task` inline.
 - Keep sprint duration and testing criteria explicit.
 - Link sprint-related files to `source/` and reference `docs/agents/file_structure_doc.md`.
 
@@ -15,12 +15,13 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Establish the repository, CI, local dev environment, and core tooling.  
 **Duration**: 1 week  
 **Tasks**:
-1. Initialize repository and add `.gitignore` (human task).  
-2. Install Node.js/npm, configure package.json and basic scripts (human task).  
-3. Set up a minimal PWA scaffold: `index.html`, `styles.css`, `app.js`, `service-worker.js` (AI task).  
-4. Configure linting and formatting (ESLint/Prettier) (human task).  
-5. Create initial CI pipeline for lint/test (human task).  
-6. Document local dev setup in `docs/agents/setup.md` (human task).  
+1. Initialize repository and add `.gitignore` (AI task).  
+2. Install Node.js/npm, configure package.json and plain npm scripts for dev/build/start (AI task).  
+3. Install Phaser 3 via npm and scaffold initial Phaser boot scene (AI task).  
+4. Set up a minimal PWA scaffold: `index.html`, `styles.css`, `app.js`, `service-worker.js` (AI task).  
+5. Configure linting and formatting (ESLint/Prettier) (AI task).  
+6. Create initial CI pipeline for lint/test (AI task).  
+7. Document local dev setup in `docs/agents/setup.md` (AI task).  
 **Dependencies**: None.  
 **Testing**: `npm run dev` serves locally; CI pipeline runs on push.
 
@@ -44,7 +45,7 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Add touch controls and virtual gamepad for mobile.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Design virtual gamepad layout and visual states (human task).  
+1. Design virtual gamepad layout and visual states (AI task).  
 2. Implement touch listeners and map touches to movement/actions (AI task).  
 3. Ensure multi-touch support and responsive scaling (AI task).  
 4. Add accessibility and visual feedback on button press (AI task).  
@@ -57,7 +58,7 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Implement a small state machine (explore/menu/battle), tile-based movement, and encounter triggering.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Define state machine and transitions (human task).  
+1. Define state machine and transitions (AI task).  
 2. Implement `switchState` and state persistence hooks (AI task).  
 3. Add tile-step movement and viewport centering (AI task).  
 4. Implement random encounter mechanics with configurable rates (AI task).  
@@ -71,7 +72,7 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Duration**: 2 weeks
 **Tasks**:
 1. Create a battle screen layout and HUD (AI task).  
-2. Define a minimal data model for Pokémon and moves (human task).  
+2. Define a minimal data model for Pokémon and moves (AI task).  
 3. Implement turn loop, action selection, and damage resolution (AI task).  
 4. Add simple AI behavior for enemy actions (AI task).  
 **Dependencies**: Sprint 3.  
@@ -96,10 +97,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Add optional Holochain sync for sharing scene/state data.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Define zomes and data model proposals (human task).  
+1. Define zomes and data model proposals (AI task).  
 2. Add client-side hClient integration wrappers (AI task).  
-3. Implement save-to-DHT and fetch-from-DHT flows with feature flags (human task).  
-4. Add tests and migration notes for networked state (human task).
+3. Implement save-to-DHT and fetch-from-DHT flows with feature flags (AI task).  
+4. Add tests and migration notes for networked state (AI task).
 **Dependencies**: Sprint 5.  
 **Testing**: Local conductor integration tests and data round-trip checks.
 
@@ -109,10 +110,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Wallet connect and mock in-game currency.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Install wallet libraries and design connect UI (human task).  
+1. Install wallet libraries and design connect UI (AI task).  
 2. Implement wallet connection and error handling (AI task).  
-3. Add a mock token flow on devnet for purchases (human task).  
-4. Document the flow and privacy considerations (human task).
+3. Add a mock token flow on devnet for purchases (AI task).  
+4. Document the flow and privacy considerations (AI task).
 **Dependencies**: Sprint 6.  
 **Testing**: Wallet connect manual tests and transaction sanitization tests.
 
@@ -122,10 +123,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Asset storage strategies (IPFS), robust local save/load, and caching.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Add optional IPFS upload/download adapters and caching (human task).  
+1. Add optional IPFS upload/download adapters and caching (AI task).  
 2. Define save file format and implement import/export (AI task).  
 3. Add IndexedDB caching for offline assets (AI task).  
-4. Run offline recovery tests and document fallback behavior (human task).
+4. Run offline recovery tests and document fallback behavior (AI task).
 **Dependencies**: Sprint 7.  
 **Testing**: Offline reload, asset cache validation, and save/load integration tests.
 
@@ -137,7 +138,7 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Tasks**:
 1. Implement WebLLM context expansion and caching strategies (AI task).  
 2. Add graceful fallback responses and streaming support (AI task).  
-3. Prototype browser-side sprite generation pipeline (WASM/WebGPU) with placeholder fallback (human task).  
+3. Prototype browser-side sprite generation pipeline (WASM/WebGPU) with placeholder fallback (AI task).  
 4. Store generated assets with cache policies and user preferences (AI task).
 **Dependencies**: Sprint 5 (design), Sprint 8 (asset caching).  
 **Testing**: Latency measurements (<2s targets for cached responses), sprite generation and fallback validation.
@@ -148,10 +149,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Design P2P battle/trade flows (Holochain) and polish UX.  
 **Duration**: 2 weeks
 **Tasks**:
-1. Define P2P interaction protocols for battles/trades (human task).  
+1. Define P2P interaction protocols for battles/trades (AI task).  
 2. Implement UI flows and synchronization hooks (AI task).  
 3. Profile rendering and reduce frame time regressions (AI task).  
-4. Add audio and UI polish (human task).
+4. Add audio and UI polish (AI task).
 **Dependencies**: Sprint 6, Sprint 9.  
 **Testing**: P2P sync tests, UX acceptance tests, performance benchmarks.
 
@@ -161,10 +162,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Security review, test coverage targets, and bug fixes.  
 **Duration**: 2 weeks  
 **Tasks**:
-1. Increase unit/integration coverage to project standards (human task).  
-2. Run dependency and security scans (human task).  
-3. Fix high-priority bugs and flaky tests (human task).  
-4. Prepare release checklist and rollback strategies (human task).
+1. Increase unit/integration coverage to project standards (AI task).  
+2. Run dependency and security scans (AI task).  
+3. Fix high-priority bugs and flaky tests (AI task).  
+4. Prepare release checklist and rollback strategies (AI task).
 **Dependencies**: Prior sprints complete.  
 **Testing**: Run `/scripts/test-suite.sh`, aim for >=80% coverage for modified modules.
 
@@ -174,10 +175,10 @@ This document is the canonical, sprint-based Implementation Plan for the project
 **Goals**: Deploy to a test environment, finalize docs, and prepare handoff.  
 **Duration**: 2 weeks  
 **Tasks**:
-1. Deploy PWA to a staging environment (human task).  
-2. Conduct end-to-end acceptance testing across devices (human task).  
-3. Finalize `docs/agents/` with runbooks and developer setup (human task).  
-4. Create memory entries for remaining tasks and lessons learned (human task).
+1. Deploy PWA to a staging environment (AI task).  
+2. Conduct end-to-end acceptance testing across devices (AI task).  
+3. Finalize `docs/agents/` with runbooks and developer setup (AI task).  
+4. Create memory entries for remaining tasks and lessons learned (AI task).
 **Dependencies**: Sprint 11.  
 **Testing**: Full acceptance test, edge-case scenarios (offline, no wallet), and documentation review.
 

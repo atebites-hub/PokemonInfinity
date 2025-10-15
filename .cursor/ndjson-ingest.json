@@ -1,4 +1,4 @@
 {
-  "externalUrl": "http://127.0.0.1:65381/ingest",
+  "externalUrl": "http://127.0.0.1:62897/ingest",
   "logPath": "/Users/jaskarn/github/PokemonInfinity/.cursor/debug.log"
 }

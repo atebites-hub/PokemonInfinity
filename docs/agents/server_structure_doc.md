@@ -74,6 +74,8 @@ Solana (Planned)
 IPFS (Planned)
 - Asset hosting for sprites/tiles/audio; redundant pinning; client-side caches.
 
+Note: We will use `web-stable-diffusion` client-side for on-device sprite/tileset generation where possible. This reduces backend requirements — generation runs in-browser (WASM/WebGPU). Generated assets are cached to IndexedDB via the Service Worker; optional server-side pinning to IPFS or a hosted gateway is supported for persistence and cross-device sharing.
+
 ---
 
 ## Sync Patterns & Frequency

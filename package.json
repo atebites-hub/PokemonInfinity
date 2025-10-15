@@ -1,0 +1,16 @@
+{
+  "name": "pokemon-infinity",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node source/server/dev-server.js",
+    "build": "echo \"build step placeholder\"",
+    "start": "node source/server/prod-server.js"
+  },
+  "dependencies": {
+    "phaser": "^3.60.0"
+  },
+  "devDependencies": {}
+}
+
+
